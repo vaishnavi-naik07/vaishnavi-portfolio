@@ -14,7 +14,7 @@ export function Hero({ onExploreProjects, onGetInTouch }: HeroProps) {
   const [titleIndex, setTitleIndex] = useState(0);
   const [deleting, setDeleting] = useState(false);
   const [portraitPop, setPortraitPop] = useState(false);
-  const [tilt, setTilt] = useState({ rx: 0, ry: 0 });
+  const [tilt, setTilt] = useState({ rx: 0, ry: 0, tx: 0, ty: 0 });
 
   const [projectsCount, setProjectsCount] = useState(0);
   const [linesCount, setLinesCount] = useState(0);
@@ -142,11 +142,16 @@ export function Hero({ onExploreProjects, onGetInTouch }: HeroProps) {
     const rect = event.currentTarget.getBoundingClientRect();
     const x = (event.clientX - rect.left) / rect.width - 0.5;
     const y = (event.clientY - rect.top) / rect.height - 0.5;
-    setTilt({ rx: -y * 10, ry: x * 10 });
+    setTilt({
+      rx: -y * 14,
+      ry: x * 16,
+      tx: x * 14,
+      ty: y * 10,
+    });
   };
 
   const handlePortraitLeave = () => {
-    setTilt({ rx: 0, ry: 0 });
+    setTilt({ rx: 0, ry: 0, tx: 0, ty: 0 });
   };
 
   return (
@@ -186,12 +191,16 @@ export function Hero({ onExploreProjects, onGetInTouch }: HeroProps) {
             onMouseMove={handlePortraitMove}
             onMouseLeave={handlePortraitLeave}
             style={{
-              transform: `perspective(900px) rotateX(${tilt.rx}deg) rotateY(${tilt.ry}deg)`,
+              transform: `perspective(900px) translate3d(${tilt.tx}px, ${tilt.ty}px, 0) rotateX(${tilt.rx}deg) rotateY(${tilt.ry}deg)`,
             }}
           >
             <div className="portrait-glow" aria-hidden="true" />
             <span className="portrait-spark spark-one" aria-hidden="true" />
             <span className="portrait-spark spark-two" aria-hidden="true" />
+            <span className="portrait-tech-symbol sym-1" aria-hidden="true">&lt;/&gt;</span>
+            <span className="portrait-tech-symbol sym-2" aria-hidden="true">{"{}"}</span>
+            <span className="portrait-tech-symbol sym-3" aria-hidden="true">[]</span>
+            <span className="portrait-tech-symbol sym-4" aria-hidden="true">=&gt;</span>
             <button
               type="button"
               className={`portrait-ring portrait-interactive ${portraitPop ? "pop" : ""}`}
@@ -215,9 +224,8 @@ export function Hero({ onExploreProjects, onGetInTouch }: HeroProps) {
 
           <div className="portrait-intro-row">
             <div className="portrait-caption">
-              <strong>Vaishnavi Naik</strong>
-              <span>Full Stack Developer</span>
-              <span>AI/ML Explorer</span>
+              <strong className="portrait-caption-name">Vaishnavi Naik</strong>
+              <span className="portrait-caption-role">Passionate Software Developer</span>
             </div>
             <button
               type="button"
