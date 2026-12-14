@@ -77,7 +77,7 @@ vaishnavi-portfolio/
 
 - **GitHub:** [vaishnavi-naik07](https://github.com/vaishnavi-naik07)
 - **LinkedIn:** [Vaishnavi Naik](https://www.linkedin.com/in/vaishnavi-naik23/)
-- **Email:** Add your professional email address here.
+- **Email:** stdmx125vaishnavin@gmail.com
 
 ---
 
