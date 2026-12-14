@@ -9,7 +9,7 @@ export function Education() {
         <div className="education-list">
           {education.map((item, index) => (
             <article
-              className={`education-card reveal ${item.current ? "current" : ""}`}
+              className="education-card reveal"
               key={item.title}
             >
               <div className="edu-index">{String(index + 1).padStart(2, "0")}</div>

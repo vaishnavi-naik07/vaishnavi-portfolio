@@ -1,10 +1,9 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import { skills } from "../data/portfolioData";
 import SectionTitle from "./SectionTitle";
 
 export function Skills() {
   const [activeSkill, setActiveSkill] = useState<string | null>(null);
-  const sectionRef = useRef<HTMLElement | null>(null);
 
   useEffect(() => {
     const handleOutsideClick = (event: MouseEvent) => {
@@ -18,7 +17,7 @@ export function Skills() {
   }, []);
 
   return (
-    <section id="skills" className="section skills-section" ref={sectionRef}>
+    <section id="skills" className="section skills-section">
       <div className="container">
         <SectionTitle index="03" eyebrow="What I work with" title="Skills & Technologies" />
         <div className="skill-groups">
@@ -32,7 +31,12 @@ export function Skills() {
                 {group.items.map(([name, slug]) => {
                   const isOpen = activeSkill === name;
                   return (
-                    <div className="skill-card-wrap" key={name}>
+                    <div
+                      className={`skill-card-wrap ${isOpen ? "is-open" : ""}`}
+                      key={name}
+                      onMouseEnter={() => setActiveSkill(name)}
+                      onMouseLeave={() => setActiveSkill((prev) => (prev === name ? null : prev))}
+                    >
                       <button
                         type="button"
                         className={`skill-item ${isOpen ? "active" : ""}`}
@@ -52,11 +56,9 @@ export function Skills() {
                           <span>{name.slice(0, 2).toUpperCase()}</span>
                         </div>
                       </button>
-                      {isOpen && (
-                        <div className="skill-popup" role="tooltip">
-                          <span>{name}</span>
-                        </div>
-                      )}
+                      <div className="skill-popup" role="tooltip" aria-hidden={!isOpen}>
+                        <span>{name}</span>
+                      </div>
                     </div>
                   );
                 })}

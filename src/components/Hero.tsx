@@ -8,8 +8,8 @@ interface HeroProps {
 
 const TITLES = ["Software Developer", "AI & ML Enthusiast", "Problem Solver"];
 const STATS: [string, string][] = [
-  ["15+", "Projects"],
-  ["30,000+", "Lines of Code"],
+  ["Over 10+", "Projects"],
+  ["15,000+", "Lines of Code"],
   ["100%", "Passion"],
   ["∞", "Ideas"],
 ];
@@ -18,7 +18,7 @@ export function Hero({ onExploreProjects, onGetInTouch }: HeroProps) {
   const [title, setTitle] = useState("");
   const [titleIndex, setTitleIndex] = useState(0);
   const [deleting, setDeleting] = useState(false);
-  const [selectedStat, setSelectedStat] = useState(0);
+  const [portraitPop, setPortraitPop] = useState(false);
 
   useEffect(() => {
     const target = TITLES[titleIndex];
@@ -45,6 +45,11 @@ export function Hero({ onExploreProjects, onGetInTouch }: HeroProps) {
     return () => window.clearTimeout(timer);
   }, [title, deleting, titleIndex]);
 
+  const handlePortraitClick = () => {
+    setPortraitPop(true);
+    window.setTimeout(() => setPortraitPop(false), 380);
+  };
+
   return (
     <section className="hero" id="home">
       <div className="hero-orb orb-one" />
@@ -54,7 +59,7 @@ export function Hero({ onExploreProjects, onGetInTouch }: HeroProps) {
           <div className="overline">
             <span /> HELLO, I AM
           </div>
-          <h1>
+          <h1 className="hero-name">
             Vaishnavi
             <br />
             <em>Naik</em>
@@ -79,31 +84,44 @@ export function Hero({ onExploreProjects, onGetInTouch }: HeroProps) {
         </div>
 
         <div className="portrait-area reveal">
-          <div className="portrait-ring">
+          <button
+            type="button"
+            className={`portrait-ring portrait-interactive ${portraitPop ? "pop" : ""}`}
+            onClick={handlePortraitClick}
+            aria-label="Vaishnavi Naik profile photograph"
+          >
             <div className="portrait-placeholder">
               <span>VN</span>
               <small>Professional photograph</small>
             </div>
+          </button>
+
+          <div className="portrait-intro-row">
+            <div className="portrait-caption">
+              <strong>Vaishnavi Naik</strong>
+              <span>Full Stack Developer</span>
+              <span>AI/ML Explorer</span>
+            </div>
+            <button
+              type="button"
+              className="button primary portrait-contact-btn"
+              onClick={onGetInTouch}
+            >
+              Contact Me
+            </button>
           </div>
-          <div className="portrait-caption">
-            <strong>Vaishnavi Naik</strong>
-            <span>Full-Stack Developer · AI/ML Explorer</span>
-          </div>
-          <div className="availability">
-            <i /> Open to opportunities
+
+          <div className="availability open-to-work">
+            <i /> OPEN TO WORK!
           </div>
         </div>
 
         <div className="stats">
-          {STATS.map(([value, label], index) => (
-            <button
-              className={`stat-card ${selectedStat === index ? "selected" : ""}`}
-              key={label}
-              onClick={() => setSelectedStat(index)}
-            >
-              <strong>{value}</strong>
+          {STATS.map(([value, label]) => (
+            <div className="stat-card" key={label}>
+              <strong className={value === "∞" ? "stat-infinity" : undefined}>{value}</strong>
               <span>{label}</span>
-            </button>
+            </div>
           ))}
         </div>
       </div>

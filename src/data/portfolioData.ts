@@ -199,5 +199,6 @@ export const certifications: CertificationItem[] = [
     title: "Java Programming",
     issuer: "Success Classes of Engineering",
     year: "2025",
+    certificateUrl: "/certificates/Java_Full_Stack_Development_Certificate.pdf",
   },
 ];

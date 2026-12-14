@@ -61,6 +61,14 @@ export function Contact() {
             </span>
             <Icon name="external" />
           </a>
+          <a href="https://x.com/VaishnaviNaik_" target="_blank" rel="noreferrer">
+            <Icon name="xTwitter" />
+            <span>
+              X (Twitter)
+              <small>@VaishnaviNaik_</small>
+            </span>
+            <Icon name="external" />
+          </a>
           <blockquote>“Build with purpose, scale with passion.”</blockquote>
         </div>
       </div>
