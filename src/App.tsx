@@ -60,7 +60,10 @@ function App() {
       />
 
       <main>
-        <Hero onExploreProjects={() => goTo("projects")} />
+        <Hero
+          onExploreProjects={() => goTo("projects")}
+          onGetInTouch={() => goTo("contact")}
+        />
         <About />
         <Experience />
         <Skills />

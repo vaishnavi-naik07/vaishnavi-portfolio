@@ -9,7 +9,10 @@ export function Projects() {
         <SectionTitle index="04" eyebrow="Ideas brought to life" title="Featured Projects" />
         <div className="projects-grid">
           {projects.map((project) => (
-            <article className="project-card reveal" key={project.title}>
+            <article
+              className={`project-card reveal ${project.featured ? "featured-project" : ""}`}
+              key={project.title}
+            >
               <div className={`project-visual ${project.visual}`}>
                 <span className="project-number">/{project.number}</span>
                 <div className="visual-window">
@@ -37,12 +40,22 @@ export function Projects() {
                     <span key={item}>{item}</span>
                   ))}
                 </div>
-                <button
-                  className="source-button"
-                  title="Repository link will be added when available"
-                >
-                  <Icon name="github" size={18} /> Source code <span>Link coming soon</span>
-                </button>
+                <div className="project-links">
+                  {project.repoLinks.map((repo) => (
+                    <a
+                      key={repo.url}
+                      className="source-button"
+                      href={repo.url}
+                      target="_blank"
+                      rel="noreferrer"
+                      aria-label={`${project.title} - ${repo.label} on GitHub`}
+                    >
+                      <Icon name="github" size={18} />
+                      <span>{repo.label}</span>
+                      <Icon name="external" size={14} />
+                    </a>
+                  ))}
+                </div>
               </div>
             </article>
           ))}

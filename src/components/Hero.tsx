@@ -3,6 +3,7 @@ import Icon from "./Icon";
 
 interface HeroProps {
   onExploreProjects: () => void;
+  onGetInTouch: () => void;
 }
 
 const TITLES = ["Software Developer", "AI & ML Enthusiast", "Problem Solver"];
@@ -13,7 +14,7 @@ const STATS: [string, string][] = [
   ["∞", "Ideas"],
 ];
 
-export function Hero({ onExploreProjects }: HeroProps) {
+export function Hero({ onExploreProjects, onGetInTouch }: HeroProps) {
   const [title, setTitle] = useState("");
   const [titleIndex, setTitleIndex] = useState(0);
   const [deleting, setDeleting] = useState(false);
@@ -71,9 +72,9 @@ export function Hero({ onExploreProjects }: HeroProps) {
             <button className="button primary" onClick={onExploreProjects}>
               Explore my work <Icon name="arrow" size={17} />
             </button>
-            <a className="button secondary" href="mailto:svgstdmx125vaishnavin@gmail.com">
+            <button className="button secondary" onClick={onGetInTouch}>
               Get in touch
-            </a>
+            </button>
           </div>
         </div>
 

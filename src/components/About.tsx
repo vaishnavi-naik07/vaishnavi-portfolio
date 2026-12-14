@@ -9,10 +9,10 @@ export function About() {
         <div className="about-grid">
           <div className="about-copy reveal">
             <p>
-              Final-year undergraduate student specializing in Artificial Intelligence and Data
-              Science, with a solid foundation in Python, Full-Stack Web Development, and Data
-              Structures &amp; Algorithms in Java. I&apos;m passionate about transforming complex,
-              real-world challenges into intuitive, scalable, and efficient tech solutions.
+              Third year undergraduate student specializing in Information Technology with a solid
+              foundation in Python, Java, full-stack web development and data structures and
+              algorithms in Java. I&apos;m passionate about transforming complex, real-world
+              challenges into intuitive, scalable, and efficient tech solutions.
             </p>
             <p>
               With a strong blend of academic insight and hands-on experience, I thrive on building

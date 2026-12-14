@@ -18,11 +18,11 @@ export function Contact() {
             Whether you have a question or just want to say hi, feel free to reach out!
           </p>
           <div className="contact-details">
-            <a href="mailto:svgstdmx125vaishnavin@gmail.com">
+            <a href="mailto:stdmx125vaishnavin@gmail.com">
               <Icon name="mail" />
               <span>
                 <small>Email</small>
-                svgstdmx125vaishnavin@gmail.com
+                stdmx125vaishnavin@gmail.com
               </span>
             </a>
             <div>
@@ -37,7 +37,7 @@ export function Contact() {
 
         <div className="social-panel reveal">
           <span className="meta">FOLLOW ME</span>
-          <a href="mailto:svgstdmx125vaishnavin@gmail.com">
+          <a href="mailto:stdmx125vaishnavin@gmail.com">
             <Icon name="mail" />
             <span>
               Email

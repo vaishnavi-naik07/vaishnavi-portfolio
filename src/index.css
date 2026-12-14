@@ -209,3 +209,186 @@ footer { min-height: 100px; padding: 20px 4vw; display: flex; align-items: cente
   *, *:before, *:after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
   .reveal { opacity: 1; transform: none; }
 }
+
+/* Smooth scroll offset for fixed navbar */
+section[id] {
+  scroll-margin-top: 88px;
+}
+
+/* Skills & Technologies: larger subtitle & square icon cards with click pop-up */
+.skills-section .section-eyebrow {
+  font-size: 14px;
+  letter-spacing: 0.14em;
+}
+
+.skill-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(76px, 76px));
+  gap: 16px;
+}
+
+.skill-card-wrap {
+  position: relative;
+  display: flex;
+  justify-content: center;
+}
+
+.skill-item {
+  width: 76px;
+  height: 76px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  box-shadow: var(--shadow-sm);
+  cursor: pointer;
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+.skill-item:hover,
+.skill-item.active {
+  transform: translateY(-3px);
+  border-color: var(--brand-primary);
+  box-shadow: 0 0 0 2px var(--brand-emerald-glow), var(--shadow-md);
+}
+
+.skill-icon {
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+}
+
+.skill-icon img {
+  width: 34px;
+  height: 34px;
+  object-fit: contain;
+}
+
+.skill-icon span {
+  display: none;
+  font-family: "DM Mono", monospace;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--brand-primary);
+}
+
+.skill-icon.fallback span {
+  display: block;
+}
+
+.skill-popup {
+  position: absolute;
+  bottom: calc(100% + 10px);
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 60;
+  padding: 7px 12px;
+  border-radius: 9px;
+  background: var(--text-primary);
+  color: var(--surface);
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+  max-width: min(220px, 80vw);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  box-shadow: var(--shadow-lg);
+  border: 1px solid var(--brand-primary);
+  pointer-events: none;
+}
+
+.skill-popup::after {
+  content: "";
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  border: 6px solid transparent;
+  border-top-color: var(--text-primary);
+}
+
+/* Featured Project (UpSkillR) centered in first row */
+@media (min-width: 900px) {
+  .featured-project {
+    grid-column: 1 / -1;
+    max-width: 560px;
+    width: 100%;
+    justify-self: center;
+  }
+}
+
+.project-visual.lms {
+  background: linear-gradient(135deg, var(--brand-soft), var(--surface-muted));
+}
+
+.project-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.project-links .source-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text-primary);
+  font-size: 13px;
+  font-weight: 600;
+  transition: border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+.project-links .source-button:hover {
+  border-color: var(--brand-primary);
+  color: var(--brand-primary);
+  transform: translateY(-2px);
+}
+
+/* Certifications */
+.certifications-list {
+  display: grid;
+  gap: 20px;
+}
+
+.certificate-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 12px;
+  padding: 9px 14px;
+  border-radius: 9px;
+  background: var(--brand-primary);
+  color: var(--btn-primary-text);
+  font-size: 13px;
+  font-weight: 600;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.certificate-link:hover {
+  background: var(--brand-primary-hover);
+  transform: translateY(-1px);
+}
+
+@media (max-width: 640px) {
+  .skill-grid {
+    grid-template-columns: repeat(auto-fill, minmax(66px, 66px));
+    gap: 12px;
+  }
+
+  .skill-item {
+    width: 66px;
+    height: 66px;
+  }
+
+  .skill-popup {
+    font-size: 11px;
+    padding: 6px 10px;
+  }
+}

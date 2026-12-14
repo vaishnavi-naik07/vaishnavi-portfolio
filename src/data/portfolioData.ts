@@ -75,6 +75,11 @@ export const skills: SkillGroup[] = [
   },
 ];
 
+export interface ProjectRepoLink {
+  label: string;
+  url: string;
+}
+
 export interface ProjectItem {
   number: string;
   title: string;
@@ -82,32 +87,28 @@ export interface ProjectItem {
   description: string;
   stack: string[];
   labels: string[];
-  visual: "chat" | "bank" | "ai";
+  visual: "chat" | "bank" | "ai" | "lms";
+  featured?: boolean;
+  repoLinks: ProjectRepoLink[];
 }
 
 export const projects: ProjectItem[] = [
   {
     number: "01",
-    title: "RizzChat",
-    subtitle: "Real-Time Chat Application",
+    title: "UpSkillR",
+    subtitle: "Learning Management System (LMS)",
     description:
-      "Built a MERN chat application where authenticated users exchange text messages and images instantly over Socket.IO WebSockets, with messages and user data stored in MongoDB.",
-    stack: ["MongoDB", "Express.js", "React.js", "Node.js", "Socket.IO"],
-    labels: ["Frontend", "Backend", "Real-Time Communication"],
-    visual: "chat",
+      "UpSkillR is a full-stack Learning Management System (LMS) that provides a centralized platform for online learning and course management. It enables learners to explore courses, enroll, attend video lessons, and complete assessments, while instructors can create courses and track learner progress. Administrators manage users, courses, and overall platform activities through a dedicated dashboard.",
+    stack: ["React.js", "Node.js", "Express.js", "MongoDB", "JWT Authentication"],
+    labels: ["Full Stack", "LMS", "Role-Based Access"],
+    visual: "lms",
+    featured: true,
+    repoLinks: [
+      { label: "Source Code", url: "https://github.com/tshetty1706/UpSkillR" },
+    ],
   },
   {
     number: "02",
-    title: "Virtual Banking System",
-    subtitle: "Secure Transaction Management",
-    description:
-      "Created a Java banking application for opening accounts and performing transactions such as deposits, withdrawals, and transfers, with account and transaction records stored in MySQL through JDBC.",
-    stack: ["Java", "MySQL", "JDBC"],
-    labels: ["Java", "Database Management", "Backend"],
-    visual: "bank",
-  },
-  {
-    number: "03",
     title: "VidyaSetu",
     subtitle: "Scholarship Recommendation Platform",
     description:
@@ -115,6 +116,36 @@ export const projects: ProjectItem[] = [
     stack: ["Python", "Machine Learning", "React.js"],
     labels: ["Machine Learning", "Python", "Full Stack"],
     visual: "ai",
+    repoLinks: [
+      { label: "Source Code", url: "https://github.com/vaishnavi-naik07/VidyaSetu" },
+    ],
+  },
+  {
+    number: "03",
+    title: "RizzChat – Real-Time Chat Application",
+    subtitle: "Real-Time Messaging Platform",
+    description:
+      "Built a MERN chat application where authenticated users exchange text messages and images instantly over Socket.IO WebSockets, with messages and user data stored in MongoDB.",
+    stack: ["MongoDB", "Express.js", "React.js", "Node.js", "Socket.IO"],
+    labels: ["Frontend", "Backend", "Real-Time Communication"],
+    visual: "chat",
+    repoLinks: [
+      { label: "Frontend Source Code", url: "https://github.com/vaishnavi-naik07/RizzChat-FE" },
+      { label: "Backend Source Code", url: "https://github.com/vaishnavi-naik07/Rizzchat-BE" },
+    ],
+  },
+  {
+    number: "04",
+    title: "VBS",
+    subtitle: "Virtual Banking System",
+    description:
+      "Created a Java banking application for opening accounts and performing transactions such as deposits, withdrawals, and transfers, with account and transaction records stored in MySQL through JDBC.",
+    stack: ["Java", "MySQL", "JDBC"],
+    labels: ["Java", "Database Management", "Backend"],
+    visual: "bank",
+    repoLinks: [
+      { label: "Source Code", url: "https://github.com/vaishnavi-naik07/VBS" },
+    ],
   },
 ];
 
@@ -130,11 +161,13 @@ export interface EducationItem {
 
 export const education: EducationItem[] = [
   {
-    date: "2020 — 2022",
-    title: "Secondary School Certificate (10th)",
-    institution: "Model English School",
-    status: "Completed",
-    grade: "86.60%",
+    date: "2024 — 2028",
+    title: "Bachelor of Engineering in Information Technology",
+    institution: "Datta Meghe College of Engineering",
+    university: "University of Mumbai",
+    status: "Pursuing",
+    grade: "CGPA 8.52",
+    current: true,
   },
   {
     date: "2022 — 2024",
@@ -144,12 +177,27 @@ export const education: EducationItem[] = [
     grade: "80.87%",
   },
   {
-    date: "2024 — 2028",
-    title: "Bachelor of Engineering – Information Technology",
-    institution: "Datta Meghe College of Engineering",
-    university: "University of Mumbai",
-    status: "Pursuing",
-    grade: "CGPA 8.52",
-    current: true,
+    date: "2020 — 2022",
+    title: "Secondary School Certificate (10th)",
+    institution: "Model English School",
+    status: "Completed",
+    grade: "86.60%",
+  },
+];
+
+export interface CertificationItem {
+  eyebrow: string;
+  title: string;
+  issuer: string;
+  year: string;
+  certificateUrl?: string;
+}
+
+export const certifications: CertificationItem[] = [
+  {
+    eyebrow: "CERTIFICATE OF COMPLETION",
+    title: "Java Programming",
+    issuer: "Success Classes of Engineering",
+    year: "2025",
   },
 ];

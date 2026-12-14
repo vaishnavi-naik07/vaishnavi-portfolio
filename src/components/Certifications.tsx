@@ -1,3 +1,4 @@
+import { certifications } from "../data/portfolioData";
 import Icon from "./Icon";
 import SectionTitle from "./SectionTitle";
 
@@ -6,22 +7,39 @@ export function Certifications() {
     <section id="certifications" className="section alt-section">
       <div className="container">
         <SectionTitle index="06" eyebrow="Continuous learning" title="Certifications" />
-        <article className="certificate-card reveal">
-          <div className="certificate-border">
-            <div className="certificate-icon">
-              <Icon name="award" size={36} />
-            </div>
-            <div>
-              <span className="meta">CERTIFICATE OF COMPLETION</span>
-              <h3>Java Programming</h3>
-              <p>Success Classes of Engineering</p>
-              <span className="credential-note">
-                Certificate image or credential link can be added here.
-              </span>
-            </div>
-            <div className="certificate-year">2025</div>
-          </div>
-        </article>
+        <div className="certifications-list">
+          {certifications.map((cert) => (
+            <article className="certificate-card reveal" key={cert.title}>
+              <div className="certificate-border">
+                <div className="certificate-icon">
+                  <Icon name="award" size={36} />
+                </div>
+                <div className="certificate-info">
+                  <span className="meta">{cert.eyebrow}</span>
+                  <h3>{cert.title}</h3>
+                  <p>{cert.issuer}</p>
+                  {cert.certificateUrl ? (
+                    <a
+                      className="certificate-link"
+                      href={cert.certificateUrl}
+                      target="_blank"
+                      rel="noreferrer"
+                      aria-label={`View ${cert.title} certificate`}
+                    >
+                      <span>View Certificate</span>
+                      <Icon name="external" size={15} />
+                    </a>
+                  ) : (
+                    <span className="credential-note">
+                      Certificate file can be linked here once provided.
+                    </span>
+                  )}
+                </div>
+                <div className="certificate-year">{cert.year}</div>
+              </div>
+            </article>
+          ))}
+        </div>
       </div>
     </section>
   );
