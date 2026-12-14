@@ -5,6 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
+    "prebuild": "node -e \"require('fs').existsSync('node_modules/.bin/vite')||require('child_process').execSync('npm ci --no-audit --no-fund',{stdio:'inherit'})\"",
     "build": "vite build",
     "preview": "vite preview",
     "format": "oxfmt"
