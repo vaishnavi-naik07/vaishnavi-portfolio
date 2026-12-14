@@ -1,16 +1,84 @@
-# React + Vite
+# Vaishnavi Naik | Developer Portfolio
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A personal developer portfolio showcasing my technical skills, projects, experience, and journey as an Information Technology Engineering student.
 
-Currently, two official plugins are available:
+## About
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+Hi, I'm Vaishnavi Naik, an Information Technology Engineering student passionate about software development, web technologies, and exploring emerging technologies.
 
-## React Compiler
+This portfolio highlights my development journey, technical expertise, projects, and professional interests.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Features
 
-## Expanding the ESLint configuration
+- Modern and responsive portfolio design
+- Personal introduction and professional profile
+- Technical skills and technology stack
+- Projects with descriptions and relevant links
+- Education and experience
+- Contact section for professional connections
+- Smooth animations and interactive UI
+- Resume access
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Tech Stack
+
+- **Frontend:** React.js, JavaScript, HTML5, CSS3
+- **Build Tool:** Vite
+- **Icons:** Lucide React
+- **Version Control:** Git and GitHub
+
+## Getting Started
+
+Follow these steps to run the project locally.
+
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/vaishnavi-naik07/vaishnavi-portfolio.git
+```
+
+### 2. Navigate to the project directory
+
+```bash
+cd vaishnavi-portfolio
+```
+
+### 3. Install dependencies
+
+```bash
+npm install
+```
+
+### 4. Start the development server
+
+```bash
+npm run dev
+```
+
+Open the local URL displayed in your terminal to view the portfolio.
+
+## Project Structure
+
+```text
+vaishnavi-portfolio/
+├── public/
+├── src/
+│   ├── assets/
+│   ├── components/
+│   ├── App.jsx
+│   └── main.jsx
+├── index.html
+├── package.json
+└── README.md
+```
+
+*Note: The structure above is illustrative and may vary depending on the final project organization.*
+
+## Connect With Me
+
+- **GitHub:** [vaishnavi-naik07](https://github.com/vaishnavi-naik07)
+- **LinkedIn:** [Vaishnavi Naik](https://www.linkedin.com/in/vaishnavi-naik23/)
+- **Email:** Add your professional email address here.
+
+---
+
+Made with ❤️ by Vaishnavi Naik.
