@@ -63,7 +63,6 @@ export function Projects() {
                 >
                   <article className="project-card">
                     <div className={`project-visual ${project.visual}`}>
-                      <span className="project-number">/{project.number}</span>
                       <div className="visual-window">
                         <i />
                         <i />

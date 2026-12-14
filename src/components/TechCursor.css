@@ -1,0 +1,66 @@
+.tech-cursor-dot {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--brand-primary);
+  box-shadow: 0 0 10px var(--brand-primary);
+  pointer-events: none;
+  z-index: 202;
+  transition: transform 0.03s linear;
+}
+
+.tech-cursor-ring {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 1px solid rgba(168, 121, 50, 0.45);
+  background: rgba(168, 121, 50, 0.05);
+  pointer-events: none;
+  z-index: 201;
+  transition: transform 0.1s ease-out, width 0.2s ease, height 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+}
+
+.tech-cursor-ring.expanded {
+  width: 40px;
+  height: 40px;
+  border-color: rgba(168, 121, 50, 0.85);
+  background: rgba(168, 121, 50, 0.12);
+}
+
+.tech-cursor-follower {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 200;
+  pointer-events: none;
+  padding: 3px 7px;
+  border-radius: 7px;
+  background: rgba(13, 20, 34, 0.88);
+  border: 1px solid rgba(168, 121, 50, 0.45);
+  box-shadow: 0 4px 14px rgba(168, 121, 50, 0.25);
+  color: #ebcb8d;
+  font-family: "DM Mono", monospace;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.2;
+  transition: transform 0.08s ease-out, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.tech-cursor-follower.active {
+  border-color: var(--brand-primary);
+  box-shadow: 0 6px 18px rgba(168, 121, 50, 0.4);
+}
+
+@media (pointer: coarse), (prefers-reduced-motion: reduce) {
+  .tech-cursor-dot,
+  .tech-cursor-ring,
+  .tech-cursor-follower {
+    display: none;
+  }
+}

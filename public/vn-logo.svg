@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <defs>
+    <linearGradient id="gold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f2d699" />
+      <stop offset="50%" stop-color="#a87932" />
+      <stop offset="100%" stop-color="#ebcb8d" />
+    </linearGradient>
+  </defs>
+  <circle cx="64" cy="64" r="64" fill="#0d1422" />
+  <circle cx="64" cy="64" r="61" fill="none" stroke="url(#gold)" stroke-width="5" />
+  <text x="64" y="82" text-anchor="middle" font-family="Georgia, serif" font-size="54" font-weight="700" fill="url(#gold)">VN</text>
+  <text x="88" y="38" text-anchor="middle" font-family="monospace" font-size="18" font-weight="700" fill="#a87932">&lt;/&gt;</text>
+  <path d="M20 90 Q64 106 108 66" fill="none" stroke="url(#gold)" stroke-width="3" stroke-linecap="round" />
+</svg>

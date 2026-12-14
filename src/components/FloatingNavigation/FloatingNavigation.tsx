@@ -19,7 +19,7 @@ const DOCK_ITEMS: DockItem[] = [
   { id: "home", label: "Home", icon: "home", available: true },
   { id: "about", label: "About", icon: "user", available: true },
   { id: "skills", label: "Skills", icon: "code", available: true },
-  { id: "services", label: "Services", icon: "briefcase", available: false },
+  { id: "experience", label: "Experience", icon: "briefcase", available: true },
   { id: "projects", label: "Projects", icon: "folder", available: true },
   { id: "education", label: "Education", icon: "graduationCap", available: true },
   { id: "contact", label: "Contact", icon: "mail", available: true },
@@ -62,7 +62,7 @@ export function FloatingNavigation({
           aria-label="My Resume"
           data-tooltip="Resume"
         >
-          <Icon name="fileText" size={18} />
+          <img src="/vn-logo.svg" alt="Resume" className="dock-resume-logo" />
         </button>
       </nav>
 

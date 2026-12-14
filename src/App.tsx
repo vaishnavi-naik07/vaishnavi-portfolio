@@ -10,6 +10,7 @@ import Hero from "./components/Hero";
 import Navbar from "./components/Navbar";
 import Projects from "./components/Projects";
 import Skills from "./components/Skills";
+import TechCursor from "./components/TechCursor";
 
 function App() {
   const [dark, setDark] = useState(() => localStorage.getItem("theme") === "dark");
@@ -76,6 +77,7 @@ function App() {
 
       <Footer onBackToTop={() => goTo("home")} />
       <FloatingNavigation activeSection={active} onNavigate={goTo} />
+      <TechCursor />
     </div>
   );
 }

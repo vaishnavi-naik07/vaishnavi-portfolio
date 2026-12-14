@@ -65,9 +65,11 @@
 }
 
 .dock-resume {
-  background: rgba(168, 121, 50, 0.2);
-  color: #ebcb8d;
-  border-color: rgba(168, 121, 50, 0.5);
+  padding: 0;
+  overflow: hidden;
+  border-radius: 50%;
+  border: none;
+  background: transparent;
 }
 
 .dock-resume:hover {
@@ -125,4 +127,12 @@
   .dock-item::after {
     transition: none;
   }
+}
+
+.dock-resume-logo {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+  display: block;
 }
