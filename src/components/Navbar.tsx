@@ -20,8 +20,8 @@ export function Navbar({
 }: NavbarProps) {
   return (
     <header className="header">
-      <a className="logo" href="#home" onClick={onCloseMenu}>
-        VN<span>.</span>
+      <a className="logo" href="#home" onClick={onCloseMenu} aria-label="Vaishnavi Naik Home">
+        <img src="/vn-logo.svg" alt="VN Logo" className="nav-brand-logo" />
       </a>
       <nav className={`nav ${menuOpen ? "open" : ""}`} aria-label="Main navigation">
         {navItems.map(([id, label]) => (

@@ -63,6 +63,16 @@ export function Projects() {
                 >
                   <article className="project-card">
                     <div className={`project-visual ${project.visual}`}>
+                      {project.image && (
+                        <img
+                          src={project.image}
+                          alt={`${project.title} preview`}
+                          className="project-screenshot"
+                          onError={(event) => {
+                            event.currentTarget.style.display = "none";
+                          }}
+                        />
+                      )}
                       <div className="visual-window">
                         <i />
                         <i />

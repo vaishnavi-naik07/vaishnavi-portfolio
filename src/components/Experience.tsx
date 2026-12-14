@@ -16,7 +16,7 @@ export function Experience() {
           <article className="experience-card">
             <div className="experience-top">
               <div>
-                <span className="meta">AUGUST — NOVEMBER 2026</span>
+                <span className="meta">AUGUST 2026 — Present </span>
                 <h3>MERN Stack Developer Intern</h3>
                 <h4>Sapphire Infocom Pvt. Ltd.</h4>
               </div>
@@ -30,15 +30,15 @@ export function Experience() {
             </div>
             <ul className="achievement-list">
               <li>
-                Developed a full-stack Learning Management System using MongoDB, Express.js,
-                React.js, and Node.js, featuring course creation, enrollment, and dedicated learner
-                and instructor dashboards.
+                Developed UpSkillR, a full-stack LMS using MongoDB, Express.js, React.js, and Node.js, supporting 1,000+ users across Learner, Instructor, and Admin portals.
               </li>
               <li>
-                Implemented secure JWT-based authentication and role-based access control, enabling
-                separate learner and instructor permissions, course management, and student progress
-                tracking.
+                Implemented secure JWT authentication, HTTP-only cookies, RBAC, and Google/GitHub OAuth integration.
               </li>
+              <li>
+                 Engineered online assessments, quizzes, and weekly contests with server-side timers, automated evaluation, and submission validation. 
+              </li>
+
             </ul>
             <div className="badges">
               {EXPERIENCE_BADGES.map((item) => (

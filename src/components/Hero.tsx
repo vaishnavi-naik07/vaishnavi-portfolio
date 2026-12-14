@@ -6,18 +6,24 @@ interface HeroProps {
   onGetInTouch: () => void;
 }
 
-const TITLES = ["Software Developer", "AI & ML Enthusiast", "Problem Solver"];
+const TITLES = ["Passionate Software Developer", "AI/ML  Enthusiast", "Problem Solver"];
+const SCRAMBLE_CHARS = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789</>{}";
 
 export function Hero({ onExploreProjects, onGetInTouch }: HeroProps) {
   const [title, setTitle] = useState("");
   const [titleIndex, setTitleIndex] = useState(0);
   const [deleting, setDeleting] = useState(false);
   const [portraitPop, setPortraitPop] = useState(false);
+  const [tilt, setTilt] = useState({ rx: 0, ry: 0 });
 
-  const [projectsCount, setProjectsCount] = useState(7);
-  const [linesCount, setLinesCount] = useState(14500);
-  const [passionCount, setPassionCount] = useState(98);
+  const [projectsCount, setProjectsCount] = useState(0);
+  const [linesCount, setLinesCount] = useState(0);
+  const [passionCount, setPassionCount] = useState(0);
 
+  const [firstName, setFirstName] = useState("Vaishnavi");
+  const [lastName, setLastName] = useState("Naik");
+
+  // Typewriter role cycling
   useEffect(() => {
     const target = TITLES[titleIndex];
     const delay =
@@ -43,42 +49,88 @@ export function Hero({ onExploreProjects, onGetInTouch }: HeroProps) {
     return () => window.clearTimeout(timer);
   }, [title, deleting, titleIndex]);
 
+  // Subtle character-decode reveal on "Vaishnavi Naik"
   useEffect(() => {
-    const pTimer = window.setInterval(() => {
-      setProjectsCount((prev) => {
-        if (prev >= 10) {
-          window.clearInterval(pTimer);
-          return 10;
-        }
-        return prev + 1;
-      });
-    }, 220);
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduced) return;
 
-    const lTimer = window.setInterval(() => {
-      setLinesCount((prev) => {
-        if (prev >= 15000) {
-          window.clearInterval(lTimer);
-          return 15000;
-        }
-        return Math.min(15000, prev + 100);
-      });
-    }, 90);
+    const targetFirst = "Vaishnavi";
+    const targetLast = "Naik";
+    let frame = 0;
+    const totalFrames = 18;
 
-    const paTimer = window.setInterval(() => {
-      setPassionCount((prev) => {
-        if (prev >= 100) {
-          window.clearInterval(paTimer);
-          return 100;
-        }
-        return prev + 1;
-      });
-    }, 240);
+    const interval = window.setInterval(() => {
+      frame++;
+      const progress = frame / totalFrames;
 
-    return () => {
-      window.clearInterval(pTimer);
-      window.clearInterval(lTimer);
-      window.clearInterval(paTimer);
+      setFirstName(
+        targetFirst
+          .split("")
+          .map((ch, idx) =>
+            idx < Math.floor(progress * targetFirst.length)
+              ? ch
+              : SCRAMBLE_CHARS[Math.floor(Math.random() * SCRAMBLE_CHARS.length)]
+          )
+          .join("")
+      );
+
+      setLastName(
+        targetLast
+          .split("")
+          .map((ch, idx) =>
+            idx < Math.floor(progress * targetLast.length)
+              ? ch
+              : SCRAMBLE_CHARS[Math.floor(Math.random() * SCRAMBLE_CHARS.length)]
+          )
+          .join("")
+      );
+
+      if (frame >= totalFrames) {
+        window.clearInterval(interval);
+        setFirstName(targetFirst);
+        setLastName(targetLast);
+      }
+    }, 36);
+
+    return () => window.clearInterval(interval);
+  }, []);
+
+  // Fast-to-slow easeOutExpo count-up from 0 over 2.6s
+  useEffect(() => {
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduced) {
+      setProjectsCount(10);
+      setLinesCount(15000);
+      setPassionCount(100);
+      return;
+    }
+
+    const duration = 2600;
+    const start = performance.now();
+    let rafId = 0;
+
+    const easeOutExpo = (t: number) => (t >= 1 ? 1 : 1 - Math.pow(2, -10 * t));
+
+    const tick = (now: number) => {
+      const elapsed = now - start;
+      const t = Math.min(1, elapsed / duration);
+      const eased = easeOutExpo(t);
+
+      setProjectsCount(Math.round(eased * 10));
+      setLinesCount(Math.round(eased * 15000));
+      setPassionCount(Math.round(eased * 100));
+
+      if (t < 1) {
+        rafId = window.requestAnimationFrame(tick);
+      } else {
+        setProjectsCount(10);
+        setLinesCount(15000);
+        setPassionCount(100);
+      }
     };
+
+    rafId = window.requestAnimationFrame(tick);
+    return () => window.cancelAnimationFrame(rafId);
   }, []);
 
   const handlePortraitClick = () => {
@@ -86,28 +138,39 @@ export function Hero({ onExploreProjects, onGetInTouch }: HeroProps) {
     window.setTimeout(() => setPortraitPop(false), 380);
   };
 
+  const handlePortraitMove = (event: React.MouseEvent<HTMLDivElement>) => {
+    const rect = event.currentTarget.getBoundingClientRect();
+    const x = (event.clientX - rect.left) / rect.width - 0.5;
+    const y = (event.clientY - rect.top) / rect.height - 0.5;
+    setTilt({ rx: -y * 10, ry: x * 10 });
+  };
+
+  const handlePortraitLeave = () => {
+    setTilt({ rx: 0, ry: 0 });
+  };
+
   return (
     <section className="hero" id="home">
       <div className="hero-orb orb-one" />
       <div className="hero-orb orb-two" />
       <div className="container hero-grid">
-        <div className="hero-copy reveal">
-          <div className="hero-overline">Hi, I am</div>
-          <h1 className="hero-name">
-            Vaishnavi
+        <div className="hero-copy hero-stagger">
+          <div className="hero-overline hero-stagger-1">Hi, I am</div>
+          <h1 className="hero-name hero-stagger-2" aria-label="Vaishnavi Naik">
+            {firstName}
             <br />
-            <em>Naik</em>
+            <em>{lastName}</em>
           </h1>
-          <div className="typewriter" aria-label={TITLES[titleIndex]}>
+          <div className="typewriter hero-stagger-3" aria-label={TITLES[titleIndex]}>
             {title}
             <i />
           </div>
-          <div className="hero-lines">
+          <div className="hero-lines hero-stagger-4">
             <p>Creative software developer blending UI elegance with robust backend systems.</p>
             <p>Passionate about building impactful user-centric digital experiences.</p>
             <p>Continuously exploring new technologies and transforming ideas into practical solutions.</p>
           </div>
-          <div className="hero-actions">
+          <div className="hero-actions hero-stagger-5">
             <button className="button primary" onClick={onExploreProjects}>
               Explore my work <Icon name="arrow" size={17} />
             </button>
@@ -117,8 +180,15 @@ export function Hero({ onExploreProjects, onGetInTouch }: HeroProps) {
           </div>
         </div>
 
-        <div className="portrait-area reveal">
-          <div className="portrait-stage">
+        <div className="portrait-area hero-portrait-entrance">
+          <div
+            className="portrait-stage"
+            onMouseMove={handlePortraitMove}
+            onMouseLeave={handlePortraitLeave}
+            style={{
+              transform: `perspective(900px) rotateX(${tilt.rx}deg) rotateY(${tilt.ry}deg)`,
+            }}
+          >
             <div className="portrait-glow" aria-hidden="true" />
             <span className="portrait-spark spark-one" aria-hidden="true" />
             <span className="portrait-spark spark-two" aria-hidden="true" />
@@ -129,6 +199,14 @@ export function Hero({ onExploreProjects, onGetInTouch }: HeroProps) {
               aria-label="Vaishnavi Naik profile photograph"
             >
               <div className="portrait-placeholder">
+                <img
+                  src="/profile/vaishnavi%20formal%20photo.jpeg"
+                  alt="Vaishnavi Naik"
+                  className="portrait-photo-img"
+                  onError={(event) => {
+                    event.currentTarget.style.display = "none";
+                  }}
+                />
                 <span>VN</span>
                 <small>Professional photograph</small>
               </div>
@@ -155,7 +233,7 @@ export function Hero({ onExploreProjects, onGetInTouch }: HeroProps) {
           </div>
         </div>
 
-        <div className="stats">
+        <div className="stats hero-stats-entrance">
           <div className="stat-card">
             <strong>{projectsCount >= 10 ? "Over 10+" : projectsCount}</strong>
             <span>Projects</span>

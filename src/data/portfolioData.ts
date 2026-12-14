@@ -88,6 +88,7 @@ export interface ProjectItem {
   stack: string[];
   labels: string[];
   visual: "chat" | "bank" | "ai" | "lms";
+  image?: string;
   featured?: boolean;
   repoLinks: ProjectRepoLink[];
 }
@@ -102,6 +103,7 @@ export const projects: ProjectItem[] = [
     stack: ["React.js", "Node.js", "Express.js", "MongoDB", "JWT Authentication"],
     labels: ["Full Stack", "LMS", "Role-Based Access"],
     visual: "lms",
+    image: "/projects/Gemini_Generated_Image_hmi1kdhmi1kdhmi1.png",
     featured: true,
     repoLinks: [
       { label: "Source Code", url: "https://github.com/tshetty1706/UpSkillR" },
@@ -116,6 +118,7 @@ export const projects: ProjectItem[] = [
     stack: ["Python", "Machine Learning", "React.js"],
     labels: ["Machine Learning", "Python", "Full Stack"],
     visual: "ai",
+    image: "/projects/Gemini_Generated_Image_kgwil6kgwil6kgwi.png",
     repoLinks: [
       { label: "Source Code", url: "https://github.com/vaishnavi-naik07/VidyaSetu" },
     ],
@@ -129,6 +132,7 @@ export const projects: ProjectItem[] = [
     stack: ["MongoDB", "Express.js", "React.js", "Node.js", "Socket.IO"],
     labels: ["Frontend", "Backend", "Real-Time Communication"],
     visual: "chat",
+    image: "/projects/Gemini_Generated_Image_fj13kafj13kafj13.png",
     repoLinks: [
       { label: "Frontend Source Code", url: "https://github.com/vaishnavi-naik07/RizzChat-FE" },
       { label: "Backend Source Code", url: "https://github.com/vaishnavi-naik07/Rizzchat-BE" },
@@ -143,6 +147,7 @@ export const projects: ProjectItem[] = [
     stack: ["Java", "MySQL", "JDBC"],
     labels: ["Java", "Database Management", "Backend"],
     visual: "bank",
+    image: "/projects/Gemini_Generated_Image_ljcm0ljcm0ljcm0l.png",
     repoLinks: [
       { label: "Source Code", url: "https://github.com/vaishnavi-naik07/VBS" },
     ],

@@ -1,64 +1,101 @@
 import { useEffect, useRef, useState } from "react";
 
+interface OutputLine {
+  text: string;
+  variant?: "normal" | "project-title" | "project-desc" | "link";
+  href?: string;
+  external?: boolean;
+}
+
 interface CommandDef {
   command: string;
-  output: string[];
+  output: OutputLine[];
 }
 
 const COMMANDS: CommandDef[] = [
   {
     command: "whoami",
     output: [
-      "Vaishnavi Sunil Naik",
-      "Third Year Information Technology Student",
-      "Full Stack Developer | Java | Python | AI/ML Explorer",
+      { text: "Vaishnavi Sunil Naik" },
+      { text: "Third Year Information Technology Student" },
+      { text: "Full Stack Developer | Java | Python | AI/ML Explorer" },
     ],
   },
   {
     command: "skills --list",
     output: [
-      "Java",
-      "Python",
-      "JavaScript",
-      "React.js",
-      "Node.js",
-      "Express.js",
-      "MongoDB",
-      "SQL",
-      "Data Structures & Algorithms",
+      { text: "Java" },
+      { text: "Python" },
+      { text: "JavaScript" },
+      { text: "React.js" },
+      { text: "Node.js" },
+      { text: "Express.js" },
+      { text: "MongoDB" },
+      { text: "SQL" },
+      { text: "Data Structures & Algorithms" },
     ],
   },
   {
     command: "projects --featured",
     output: [
-      "UpSkillR - Full Stack Learning Management System",
-      "VidyaSetu",
-      "RizzChat - Real-Time Chat Application",
-      "VBS",
+      { text: "[01] UpSkillR – Learning Management System", variant: "project-title" },
+      {
+        text: "Full-stack LMS enabling learners to explore courses, enroll, attend video lessons and complete assessments, while instructors and admins manage courses and platform activities.",
+        variant: "project-desc",
+      },
+      { text: "[02] VidyaSetu", variant: "project-title" },
+      {
+        text: "Scholarship recommendation platform matching students to eligible scholarships using Python-based matching logic and a React.js interface.",
+        variant: "project-desc",
+      },
+      { text: "[03] RizzChat – Real-Time Chat Application", variant: "project-title" },
+      {
+        text: "Real-time MERN chat application where authenticated users exchange text messages and images instantly over Socket.IO WebSockets.",
+        variant: "project-desc",
+      },
+      { text: "[04] VBS – Virtual Banking System", variant: "project-title" },
+      {
+        text: "Java banking application for opening accounts and performing deposits, withdrawals, and transfers with MySQL via JDBC.",
+        variant: "project-desc",
+      },
     ],
   },
   {
     command: "education --current",
     output: [
-      "Bachelor of Engineering - Information Technology",
-      "Datta Meghe College of Engineering",
+      { text: "Bachelor of Engineering - Information Technology" },
+      { text: "Datta Meghe College of Engineering" },
     ],
   },
   {
     command: "contact --info",
     output: [
-      "Email: stdmx125vaishnavin@gmail.com",
-      "GitHub: github.com/vaishnavi-naik07",
-      "LinkedIn: linkedin.com/in/vaishnavi-naik23",
+      {
+        text: "Email: stdmx125vaishnavin@gmail.com",
+        variant: "link",
+        href: "mailto:stdmx125vaishnavin@gmail.com",
+      },
+      {
+        text: "GitHub: https://github.com/vaishnavi-naik07",
+        variant: "link",
+        href: "https://github.com/vaishnavi-naik07",
+        external: true,
+      },
+      {
+        text: "LinkedIn: https://www.linkedin.com/in/vaishnavi-naik23/",
+        variant: "link",
+        href: "https://www.linkedin.com/in/vaishnavi-naik23/",
+        external: true,
+      },
     ],
   },
 ];
 
 export function Terminal() {
   const [selectedIndex, setSelectedIndex] = useState(0);
-  const [typedCmd, setTypedCmd] = useState("");
-  const [visibleLines, setVisibleLines] = useState<string[]>([]);
-  const [status, setStatus] = useState<"idle" | "typing" | "running" | "done">("idle");
+  const [typedCmd, setTypedCmd] = useState(COMMANDS[0].command);
+  const [visibleLines, setVisibleLines] = useState<OutputLine[]>(COMMANDS[0].output);
+  const [status, setStatus] = useState<"idle" | "typing" | "running" | "done">("done");
   const timersRef = useRef<number[]>([]);
   const outputRef = useRef<HTMLDivElement | null>(null);
 
@@ -175,11 +212,31 @@ export function Terminal() {
               )}
             </div>
             <div className="terminal-output-lines">
-              {visibleLines.map((line, i) => (
-                <div className="terminal-output-line" key={`${line}-${i}`}>
-                  {line}
-                </div>
-              ))}
+              {visibleLines.map((line, i) => {
+                if (line.variant === "link" && line.href) {
+                  return (
+                    <div className="terminal-output-line" key={`${line.text}-${i}`}>
+                      <a
+                        className="terminal-link"
+                        href={line.href}
+                        target={line.external ? "_blank" : undefined}
+                        rel={line.external ? "noreferrer" : undefined}
+                      >
+                        {line.text}
+                      </a>
+                    </div>
+                  );
+                }
+
+                return (
+                  <div
+                    className={`terminal-output-line ${line.variant ?? ""}`}
+                    key={`${line.text}-${i}`}
+                  >
+                    {line.text}
+                  </div>
+                );
+              })}
             </div>
             {status === "done" && (
               <div className="terminal-done">
