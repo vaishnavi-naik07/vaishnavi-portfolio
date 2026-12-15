@@ -99,6 +99,19 @@ export function Projects() {
                         ))}
                       </div>
                       <div className="project-links">
+                        {project.liveUrl && (
+                          <a
+                            className="source-button live-demo-button"
+                            href={project.liveUrl}
+                            target="_blank"
+                            rel="noreferrer"
+                            aria-label={`${project.title} Live Demo`}
+                            onClick={(e) => e.stopPropagation()}
+                          >
+                            <Icon name="external" size={16} />
+                            <span>Live Demo</span>
+                          </a>
+                        )}
                         {project.repoLinks.map((repo) => (
                           <a
                             key={repo.url}

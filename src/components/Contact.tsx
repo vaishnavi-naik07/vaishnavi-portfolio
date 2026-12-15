@@ -54,11 +54,11 @@ export function Contact() {
             Whether you have a question or just want to say hi, feel free to reach out!
           </p>
           <div className="contact-details">
-            <a href="mailto:stdmx125vaishnavin@gmail.com">
+            <a href="mailto:naik.vaishnavi2302@gmail.com">
               <Icon name="mail" />
               <span>
                 <small>Email</small>
-                stdmx125vaishnavin@gmail.com
+                naik.vaishnavi2302@gmail.com
               </span>
             </a>
             <div>
@@ -119,7 +119,7 @@ export function Contact() {
 
         <div className="social-panel reveal">
           <span className="meta">FOLLOW ME</span>
-          <a href="mailto:stdmx125vaishnavin@gmail.com">
+          <a href="mailto:naik.vaishnavi2302@gmail.com">
             <Icon name="mail" />
             <span>
               Email
@@ -140,14 +140,6 @@ export function Contact() {
             <span>
               LinkedIn
               <small>Vaishnavi Naik</small>
-            </span>
-            <Icon name="external" />
-          </a>
-          <a href="https://x.com/VaishnaviNaik_" target="_blank" rel="noreferrer">
-            <Icon name="xTwitter" />
-            <span>
-              X (Twitter)
-              <small>@VaishnaviNaik_</small>
             </span>
             <Icon name="external" />
           </a>

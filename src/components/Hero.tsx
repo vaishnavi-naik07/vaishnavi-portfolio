@@ -182,6 +182,14 @@ export function Hero({ onExploreProjects, onGetInTouch }: HeroProps) {
             <button className="button secondary" onClick={onGetInTouch}>
               Get in touch
             </button>
+            <a
+              className="button secondary hero-resume-btn"
+              href="/resume/Vaishnavi_Resume.pdf"
+              download="Vaishnavi_Naik_Resume.pdf"
+            >
+              <Icon name="download" size={16} />
+              <span>Download Resume</span>
+            </a>
           </div>
         </div>
 

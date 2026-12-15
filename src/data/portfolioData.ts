@@ -89,6 +89,7 @@ export interface ProjectItem {
   labels: string[];
   visual: "chat" | "bank" | "ai" | "lms";
   image?: string;
+  liveUrl?: string;
   featured?: boolean;
   repoLinks: ProjectRepoLink[];
 }
@@ -104,6 +105,7 @@ export const projects: ProjectItem[] = [
     labels: ["Full Stack", "LMS", "Role-Based Access"],
     visual: "lms",
     image: "/projects/Gemini_Generated_Image_hmi1kdhmi1kdhmi1.png",
+    liveUrl: "https://upskillr-learn-build-level-up.vercel.app/",
     featured: true,
     repoLinks: [
       { label: "Source Code", url: "https://github.com/tshetty1706/UpSkillR" },
@@ -119,6 +121,7 @@ export const projects: ProjectItem[] = [
     labels: ["Machine Learning", "Python", "Full Stack"],
     visual: "ai",
     image: "/projects/Gemini_Generated_Image_kgwil6kgwil6kgwi.png",
+    liveUrl: "https://vidyasetu-lilac.vercel.app/",
     repoLinks: [
       { label: "Source Code", url: "https://github.com/vaishnavi-naik07/VidyaSetu" },
     ],
@@ -133,6 +136,7 @@ export const projects: ProjectItem[] = [
     labels: ["Frontend", "Backend", "Real-Time Communication"],
     visual: "chat",
     image: "/projects/Gemini_Generated_Image_fj13kafj13kafj13.png",
+    liveUrl: "https://rizzchat-2307.web.app/",
     repoLinks: [
       { label: "Frontend Source Code", url: "https://github.com/vaishnavi-naik07/RizzChat-FE" },
       { label: "Backend Source Code", url: "https://github.com/vaishnavi-naik07/Rizzchat-BE" },
@@ -171,7 +175,7 @@ export const education: EducationItem[] = [
     institution: "Datta Meghe College of Engineering",
     university: "University of Mumbai",
     status: "Pursuing",
-    grade: "CGPA 8.52",
+    grade: "CGPA 8.47",
     current: true,
   },
   {

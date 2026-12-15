@@ -71,9 +71,9 @@ const COMMANDS: CommandDef[] = [
     command: "contact --info",
     output: [
       {
-        text: "Email: stdmx125vaishnavin@gmail.com",
+        text: "Email: naik.vaishnavi2302@gmail.com",
         variant: "link",
-        href: "mailto:stdmx125vaishnavin@gmail.com",
+        href: "mailto:naik.vaishnavi2302@gmail.com",
       },
       {
         text: "GitHub: https://github.com/vaishnavi-naik07",
@@ -112,9 +112,10 @@ export function Terminal() {
     }
   }, [visibleLines, typedCmd, status]);
 
-  const handleRun = () => {
+  const runCommand = (index: number) => {
     clearTimers();
-    const cmdDef = COMMANDS[selectedIndex];
+    setSelectedIndex(index);
+    const cmdDef = COMMANDS[index];
     setTypedCmd("");
     setVisibleLines([]);
     setStatus("typing");
@@ -165,14 +166,6 @@ export function Terminal() {
         <div className="terminal-controls">
           <button
             type="button"
-            className="terminal-btn run"
-            onClick={handleRun}
-            disabled={status === "typing" || status === "running"}
-          >
-            ▶ Run
-          </button>
-          <button
-            type="button"
             className="terminal-btn reset"
             onClick={handleReset}
           >
@@ -187,7 +180,7 @@ export function Terminal() {
             key={item.command}
             type="button"
             className={`terminal-cmd-pill ${selectedIndex === idx ? "active" : ""}`}
-            onClick={() => setSelectedIndex(idx)}
+            onClick={() => runCommand(idx)}
             role="tab"
             aria-selected={selectedIndex === idx}
           >
@@ -199,8 +192,8 @@ export function Terminal() {
       <div className="terminal-body" ref={outputRef}>
         {status === "idle" ? (
           <div className="terminal-placeholder">
-            <span className="cmd-prompt">$</span> Select a command above and click{" "}
-            <strong>Run</strong> to execute <span className="terminal-cursor" />
+            <span className="cmd-prompt">$</span> Select any command above to execute{" "}
+            <span className="terminal-cursor" />
           </div>
         ) : (
           <>
