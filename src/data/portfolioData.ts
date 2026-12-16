@@ -136,7 +136,6 @@ export const projects: ProjectItem[] = [
     labels: ["Frontend", "Backend", "Real-Time Communication"],
     visual: "chat",
     image: "/projects/Gemini_Generated_Image_fj13kafj13kafj13.png",
-    liveUrl: "https://rizzchat-2307.web.app/",
     repoLinks: [
       { label: "Source Code", url: "https://github.com/vaishnavi-naik07/Rizz_Chat" },
     ],
