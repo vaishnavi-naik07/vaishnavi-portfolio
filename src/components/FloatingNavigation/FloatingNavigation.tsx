@@ -19,7 +19,7 @@ const DOCK_ITEMS: DockItem[] = [
   { id: "home", label: "Home", icon: "home", available: true },
   { id: "about", label: "About", icon: "user", available: true },
   { id: "skills", label: "Skills", icon: "code", available: true },
-  { id: "experience", label: "Experience", icon: "briefcase", available: true },
+  { id: "experience", label: "Engineering Journey", icon: "briefcase", available: true },
   { id: "projects", label: "Projects", icon: "folder", available: true },
   { id: "education", label: "Education", icon: "graduationCap", available: true },
   { id: "contact", label: "Contact", icon: "mail", available: true },

@@ -1,7 +1,7 @@
 export const navItems: [string, string][] = [
   ["home", "Home"],
   ["about", "About"],
-  ["experience", "Experience"],
+  ["experience", "Engineering Journey"],
   ["skills", "Skills"],
   ["projects", "Projects"],
   ["education", "Education"],
@@ -199,6 +199,7 @@ export interface CertificationItem {
   title: string;
   issuer: string;
   year: string;
+  skills?: string[];
   certificateUrl?: string;
 }
 
@@ -208,6 +209,7 @@ export const certifications: CertificationItem[] = [
     title: "Java Programming",
     issuer: "Success Classes of Engineering",
     year: "2025",
+    skills: ["Java Core", "REST APIs", "Database Design", "Web Development"],
     certificateUrl: "/certificates/Java_Full_Stack_Development_Certificate.pdf",
   },
 ];

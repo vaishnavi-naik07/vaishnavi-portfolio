@@ -18,6 +18,13 @@ export function Certifications() {
                   <span className="meta">{cert.eyebrow}</span>
                   <h3>{cert.title}</h3>
                   <p>{cert.issuer}</p>
+                  {cert.skills && cert.skills.length > 0 && (
+                    <div className="certificate-skills">
+                      {cert.skills.map((skill) => (
+                        <span key={skill}>{skill}</span>
+                      ))}
+                    </div>
+                  )}
                   {cert.certificateUrl ? (
                     <a
                       className="certificate-link"
