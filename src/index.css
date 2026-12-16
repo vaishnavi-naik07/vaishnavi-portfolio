@@ -2134,3 +2134,219 @@ html:not(.dark) .edu-result .status.pursuing {
     animation: none;
   }
 }
+
+/* Redesigned Skills Section */
+.skills-section {
+  position: relative;
+}
+
+.skills-ambient-glow {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 20% 20%, var(--brand-emerald-glow), transparent 48%),
+    radial-gradient(circle at 80% 75%, var(--brand-green-tint), transparent 50%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.skills-section .container {
+  position: relative;
+  z-index: 1;
+}
+
+.skills-filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 24px;
+}
+
+.skills-filter-pill {
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text-secondary);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+
+.skills-filter-pill:hover {
+  border-color: var(--brand-primary);
+  color: var(--brand-primary);
+  transform: translateY(-1px);
+}
+
+.skills-filter-pill.active {
+  background: var(--brand-primary);
+  color: var(--btn-primary-text);
+  border-color: var(--brand-primary);
+  box-shadow: 0 4px 14px var(--brand-emerald-glow);
+}
+
+.skills-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+@keyframes skill-card-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.skill-category-card {
+  position: relative;
+  padding: 22px;
+  border-radius: 16px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+  animation: skill-card-in 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.skill-category-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    260px circle at var(--mx, 50%) var(--my, 50%),
+    var(--brand-emerald-glow),
+    transparent 70%
+  );
+  opacity: 0;
+  transition: opacity 0.25s ease;
+  pointer-events: none;
+}
+
+.skill-category-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--brand-primary);
+  box-shadow: var(--shadow-md);
+}
+
+.skill-category-card:hover::before {
+  opacity: 1;
+}
+
+.skill-card-header {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.skill-cat-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 11px;
+  display: grid;
+  place-items: center;
+  background: var(--brand-soft);
+  color: var(--brand-primary);
+  border: 1px solid var(--brand-light);
+  transition: transform 0.25s ease, background 0.25s ease;
+}
+
+.skill-category-card:hover .skill-cat-icon {
+  transform: rotate(-6deg) scale(1.06);
+}
+
+.skill-card-header h3 {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.skill-tech-list {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+}
+
+.skill-tech-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--border-subtle);
+  background: var(--surface-elevated);
+  color: var(--text-primary);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.skill-tech-chip:hover,
+.skill-tech-chip.tapped {
+  transform: translateY(-2px) scale(1.03);
+  border-color: var(--brand-primary);
+  box-shadow: 0 4px 12px var(--brand-emerald-glow);
+}
+
+.skill-chip-icon {
+  width: 18px;
+  height: 18px;
+  display: grid;
+  place-items: center;
+}
+
+.skill-chip-icon img {
+  width: 18px;
+  height: 18px;
+  object-fit: contain;
+}
+
+.skill-chip-icon span {
+  display: none;
+  font-family: "DM Mono", monospace;
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--brand-primary);
+}
+
+.skill-chip-icon.fallback span {
+  display: block;
+}
+
+@media (max-width: 820px) {
+  .skills-cards-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .skills-filter-bar {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    padding-bottom: 6px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skill-category-card {
+    animation: none;
+    transition: none;
+  }
+
+  .skill-category-card:hover .skill-cat-icon,
+  .skill-tech-chip:hover {
+    transform: none;
+  }
+}

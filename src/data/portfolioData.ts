@@ -212,4 +212,12 @@ export const certifications: CertificationItem[] = [
     skills: ["Java Core", "REST APIs", "Database Design", "Web Development"],
     certificateUrl: "/certificates/Java_Full_Stack_Development_Certificate.pdf",
   },
+  {
+    eyebrow: "CERTIFICATE OF ACCOMPLISHMENT",
+    title: "JavaScript (Intermediate)",
+    issuer: "HackerRank",
+    year: "Sept 2026",
+    skills: ["JavaScript ES6+", "Async/Await", "Event Loop", "Promises"],
+    certificateUrl: "/certificates/javascript_intermediate%20certificate.pdf",
+  },
 ];
