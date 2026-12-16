@@ -20,11 +20,43 @@ export function About() {
               world of AI and software development. Open to networking, collaboration, and exciting
               opportunities that drive innovation.
             </p>
+            <p className="about-philosophy">
+              &ldquo;I believe great software isn&apos;t measured merely by feature count—it&apos;s
+              measured by its responsiveness, reliability under load, and the intuitive clarity it
+              provides to the user.&rdquo;
+            </p>
             <div className="signature">
               Build with purpose. <em>Scale with passion.</em>
             </div>
           </div>
           <Terminal />
+        </div>
+
+        <div className="engineering-values reveal" aria-label="Core Engineering Values">
+          <div className="engineering-values-label">Core Engineering Values</div>
+          <div className="engineering-values-grid">
+            <div className="value-pill">
+              <span className="value-num">01</span>
+              <div>
+                <strong>Clarity over Complexity</strong>
+                <p>Clean architecture, readable code structures, and simple solutions always beat unnecessary abstractions.</p>
+              </div>
+            </div>
+            <div className="value-pill">
+              <span className="value-num">02</span>
+              <div>
+                <strong>User-Centered Focus</strong>
+                <p>Sub-100ms response times, intuitive UI state synchronization, and zero friction for the end user.</p>
+              </div>
+            </div>
+            <div className="value-pill">
+              <span className="value-num">03</span>
+              <div>
+                <strong>Continuous Growth</strong>
+                <p>Regularly mastering new tech stacks (Machine Learning, Java Spring Boot) and solving daily algorithms.</p>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </section>

@@ -104,7 +104,7 @@ export const projects: ProjectItem[] = [
     stack: ["React.js", "Node.js", "Express.js", "MongoDB", "JWT Authentication"],
     labels: ["Full Stack", "LMS", "Role-Based Access"],
     visual: "lms",
-    image: "/projects/Gemini_Generated_Image_hmi1kdhmi1kdhmi1.png",
+    image: "/projects/Screenshot%202026-12-15%20230931.png",
     liveUrl: "https://upskillr-learn-build-level-up.vercel.app/",
     featured: true,
     repoLinks: [
