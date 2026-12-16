@@ -138,8 +138,7 @@ export const projects: ProjectItem[] = [
     image: "/projects/Gemini_Generated_Image_fj13kafj13kafj13.png",
     liveUrl: "https://rizzchat-2307.web.app/",
     repoLinks: [
-      { label: "Frontend Source Code", url: "https://github.com/vaishnavi-naik07/RizzChat-FE" },
-      { label: "Backend Source Code", url: "https://github.com/vaishnavi-naik07/Rizzchat-BE" },
+      { label: "Source Code", url: "https://github.com/vaishnavi-naik07/Rizz_Chat" },
     ],
   },
   {
