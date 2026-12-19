@@ -172,7 +172,7 @@ export function Experience() {
                   <div className="journey-subcard-actions">
                     <a
                       className="journey-link-btn"
-                      href="https://github.com/tshetty1706/UpSkillR"
+                      href="https://github.com/vaishnavi-naik07/UpSkillR"
                       target="_blank"
                       rel="noreferrer"
                     >

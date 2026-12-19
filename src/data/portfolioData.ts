@@ -108,7 +108,7 @@ export const projects: ProjectItem[] = [
     liveUrl: "https://upskillr-learn-build-level-up.vercel.app/",
     featured: true,
     repoLinks: [
-      { label: "Source Code", url: "https://github.com/tshetty1706/UpSkillR" },
+      { label: "Source Code", url: "https://github.com/vaishnavi-naik07/UpSkillR" },
     ],
   },
   {
